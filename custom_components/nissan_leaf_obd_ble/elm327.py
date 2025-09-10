@@ -106,7 +106,10 @@ class ELM327:
         start_low_power=False,
     ):
         """Initialize ELM327."""
-        uuids = [u.lower() for u in (device.metadata or {}).get("uuids", [])]
+        try:
+            uuids = [u.lower() for u in device.details['props']['UUIDs']]
+        except KeyError:
+            uuids = [""]
 
         service_uuid = cls.SERVICE_UUID
         characteristic_uuid_read = cls.CHARACTERISTIC_UUID_READ
