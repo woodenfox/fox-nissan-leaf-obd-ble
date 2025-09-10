@@ -96,8 +96,7 @@ class bleserial:
             await self.client.connect()
             logger.debug("Connected to device: %s", self.device)
 
-            services = await self.client.get_services()
-            service = services.get_service(self.service_uuid)
+            service = self.client.services.get_service(self.service_uuid)
             read_char = None
             write_char = None
             if service:
